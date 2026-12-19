@@ -1218,14 +1218,17 @@ def test_config_path_is_absolute_and_does_not_create_files(
 
 
 def _fake_nvidia_smi(
-    monkeypatch: pytest.MonkeyPatch, stdout: str = "", error: Exception | None = None,
+    monkeypatch: pytest.MonkeyPatch,
+    stdout: str = "",
+    error: Exception | None = None,
+    returncode: int = 0,
 ) -> None:
     monkeypatch.setattr(cli.shutil, "which", lambda name: f"/usr/bin/{name}")
 
     def run(*args: Any, **kwargs: Any) -> SimpleNamespace:
         if error is not None:
             raise error
-        return SimpleNamespace(stdout=stdout)
+        return SimpleNamespace(stdout=stdout, returncode=returncode)
 
     monkeypatch.setattr(cli.subprocess, "run", run)
 
@@ -1238,6 +1241,11 @@ def _fake_nvidia_smi(
         ("[N/A]\n8192\n", 8.0),
         ("[N/A]\n[N/A]\n", 0.0),
         ("", 0.0),
+        ("nan\n8192\n", 8.0),
+        ("8192\nnan\n", 8.0),
+        ("inf\n8192\n", 8.0),
+        ("0\n-1\n8192\n", 8.0),
+        ("nan\n", 0.0),
     ],
 )
 def test_gpu_memory_skips_cards_without_a_reading(
@@ -1246,6 +1254,14 @@ def test_gpu_memory_skips_cards_without_a_reading(
     _fake_nvidia_smi(monkeypatch, stdout)
 
     assert cli.gpu_memory_gb() == expected
+
+
+def test_gpu_memory_ignores_output_when_nvidia_smi_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _fake_nvidia_smi(monkeypatch, "24576\n", returncode=9)
+
+    assert cli.gpu_memory_gb() == 0.0
 
 
 def test_gpu_memory_is_zero_without_nvidia_smi(monkeypatch: pytest.MonkeyPatch) -> None:
