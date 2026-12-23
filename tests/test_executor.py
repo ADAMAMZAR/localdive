@@ -785,6 +785,99 @@ def test_text_goes_into_the_field(bench: Any) -> None:
     assert pane.controls[1].value == "Ada Lovelace"
 
 
+@pytest.mark.parametrize(
+    ("app", "title"),
+    [
+        ("Spotify", "Spotify"),
+        *(
+            (browser, page)
+            for browser in ("Chrome", "Firefox", "Edge")
+            for page in ("Spotify", "YouTube", "Gmail", "WhatsApp", "Facebook")
+        ),
+    ],
+)
+def test_search_uses_a_page_field_that_is_not_named_search(
+    bench: Any, app: str, title: str
+) -> None:
+    pane = Pane(1, title, app=app)
+    field = Control("textbox", "Entry", (20, 10, 200, 30))
+    pane.controls.append(field)
+
+    def enter(keys: tuple[str, ...]) -> None:
+        if keys == ("enter",):
+            pane.typed = "results"
+
+    pane.on_key = enter
+    desk = bench(pane)
+    desk.desktop.sees["search field"] = (
+        pane.box[0] + field.box[0] + field.box[2] // 2,
+        pane.box[1] + field.box[1] + field.box[3] // 2,
+    )
+
+    result = desk.executor().run(Command("search", text="funny videos"))
+
+    assert result.ok
+    assert desk.desktop.looks == ["search field"]
+    assert field.value == "funny videos"
+    assert pane.typed == "results"
+
+
+def test_browser_search_without_a_field_skips_eyes_and_uses_web_search(bench: Any) -> None:
+    pane = Pane(1, "Web page", app="Chrome")
+    desk = bench(pane)
+    url = "https://duckduckgo.com/?q=cats"
+    desk.launches[url] = lambda: setattr(pane, "title", "cats - DuckDuckGo")
+
+    result = desk.executor().run(Command("search", text="cats"))
+
+    assert result.ok
+    assert desk.desktop.looks == []
+
+
+def test_browser_search_falls_back_when_the_eyes_fail(bench: Any) -> None:
+    pane = Pane(1, "Web page", app="Chrome")
+    pane.controls.append(Control("textbox", "Entry", (20, 10, 200, 30)))
+    desk = bench(pane)
+    desk.desktop.sees["search field"] = ModelError(
+        "Ollama does not answer.", "unreachable", "Start it."
+    )
+    url = "https://duckduckgo.com/?q=cats"
+    desk.launches[url] = lambda: setattr(pane, "title", "cats - DuckDuckGo")
+
+    result = desk.executor().run(Command("search", text="cats"))
+
+    assert result.ok
+    assert desk.desktop.looks == ["search field"]
+
+
+def test_browser_search_target_keeps_model_error(bench: Any) -> None:
+    pane = Pane(1, "Web page", app="Chrome")
+    pane.controls.append(Control("textbox", "Entry", (20, 10, 200, 30)))
+    desk = bench(pane)
+    desk.desktop.sees["search field"] = ModelError(
+        "Ollama does not answer.", "unreachable", "Start it."
+    )
+
+    result = desk.say("search for cats on this page")
+
+    assert (result.ok, result.code) == (False, "model_error")
+    assert result.summary == "Ollama does not answer."
+
+
+def test_native_search_keeps_model_error(bench: Any) -> None:
+    pane = Pane(1, "Spotify", app="Spotify")
+    pane.controls.append(Control("textbox", "Entry", (20, 10, 200, 30)))
+    desk = bench(pane)
+    desk.desktop.sees["search field"] = ModelError(
+        "Ollama does not answer.", "unreachable", "Start it."
+    )
+
+    result = desk.say("search for cats")
+
+    assert (result.ok, result.code) == (False, "model_error")
+    assert result.summary == "Ollama does not answer."
+
+
 def labelled(desk: Bench, pane: Pane, label: str, control: Control) -> None:
     """Without a control tree: the bare name is the text beside the control, as on most pages."""
     x, y, width, height = control.box
