@@ -51,7 +51,7 @@ flowchart LR
 | `src/localdive/providers/` | Decision requests with logprobs, language and grounding requests, runtime discovery and Ollama model management |
 | `src/localdive/actions/` | Native application, pointer and keyboard input |
 | `src/localdive/safety/` | Risk policy, confirmation decisions and stop state |
-| `src/localdive/overlay/` | Qt pill, pointer layers and confirmation dialog |
+| `src/localdive/overlay/` | Qt bar (`Pill`), pointer layers and confirmation dialog |
 | `src/localdive/voice/` | Audio, push-to-talk, speech recognition and speech output |
 | `src/localdive/interfaces.py` | Shared data classes and protocols |
 | `src/localdive/events.py` | Thread-safe event subscriptions and delivery |
@@ -105,7 +105,7 @@ The actuator therefore receives the global input point `(2170, 100)`. [`tests/te
 
 Provider discovery checks loopback services for Ollama, LM Studio, llama.cpp, vLLM and mlx-vlm. The decision runtime needs first-token logprobs and requires Ollama 0.12.11 or newer with the shipped Ollama configuration. The OpenAI-compatible provider handles language generation, image data and the older planner's tool schemas. Ollama model downloads happen only through the explicit model-pull command.
 
-`src/localdive/models.toml` defines the `tiny`, `balanced`, `max` and `hermes` profiles. Each profile selects a brain, eyes and grounding adapter, plus speech recognition and speech output. Its brain model is also the default decider, so the decision loop needs no extra model download. Deem-4B is the trained option with built-in calibration. [Models](models.md) explains the hardware targets, calibration and selection commands.
+`src/localdive/models.toml` defines the `tiny`, `balanced`, `max` and `hermes` profiles. Each profile selects a brain, eyes and grounding adapter, plus speech recognition and speech output. `tiny`, `balanced` and `max` reuse their brain model for decisions. The `hermes` profile needs a separate download of `qwen3.5:4b` to choose actions. Deem-4B is the trained option with built-in calibration. [Models](models.md) explains the hardware targets, calibration and selection commands.
 
 ## Voice
 
@@ -115,7 +115,7 @@ The voice model registry handles downloads, cache paths, required data files and
 
 ## Overlay and threading
 
-Qt runs on the main thread. Agent, audio and hotkey work runs on worker threads, with the event bus and Qt signals connecting them. The pill exposes status, transcript, mode selection, text input and Stop. A pointer layer per monitor draws rings, boxes, callouts and the ghost cursor, which glides to the target before an action lands there.
+Qt runs on the main thread. Agent, audio and hotkey work runs on worker threads, with the event bus and Qt signals connecting them. The bar exposes status, transcript, mode selection, text input and Stop. A pointer layer per monitor draws rings, boxes, callouts and the ghost cursor, which glides to the target before an action lands there.
 
 Windows uses display affinity to exclude overlay windows from captures. macOS uses window sharing settings through pyobjc. Linux hides the layer for the capture frame. The confirmation dialog accepts Enter or yes, denies Escape or no, and denies on timeout.
 

@@ -8,7 +8,7 @@
 <h1 align="center">अपने कंप्यूटर से बात करें। काम वह कर देगा।</h1>
 
 <p align="center">
-  <b>OpenAI Skydive का पूरी तरह लोकल, मुफ़्त और ओपन सोर्स विकल्प।</b><br>
+  <b>OpenAI Skydive का नंबर 1 पूरी तरह लोकल, मुफ़्त और ओपन सोर्स विकल्प।</b><br>
   localdive आपके अपने Mac, Windows या Linux कंप्यूटर पर चलने वाले मॉडलों से सुनता है, जवाब देता है, सही जगह पर इशारा करता है और क्लिक करता है।
 </p>
 
@@ -25,10 +25,16 @@
 </p>
 
 <p align="center">
+  <a href="https://www.tensorblock.co/mcp/servers/github-eschatialabs-localdive-bbfd2cfd"><img src="https://mcp-index.tensorblock.co/v1/servers/github-eschatialabs-localdive-bbfd2cfd/badge.svg" alt="Indexed on TensorBlock MCP Index" height="32"></a>
+  <a href="https://origintech.live/products/localdive"><img src="https://origintech.live/badge.svg" alt="Featured on Origin Tech" height="32"></a>
+  <a href="https://hol.org/registry/plugins/EschatiaLabs%2Flocaldive"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3DEschatiaLabs%252Flocaldive%26metric%3Dlisted&style=flat-square" alt="Listed on HOL Registry" height="32"></a>
+</p>
+
+<p align="center">
   <a href="#install"><img alt="Install" src="https://img.shields.io/badge/Install-176B58?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTIgMjJWMTIiLz48cGF0aCBkPSJtMTYgMTcgMiAyIDQtNCIvPjxwYXRoIGQ9Ik0yMSAxMS4xMjdWOGEyIDIgMCAwIDAtMS0xLjczbC03LTRhMiAyIDAgMCAwLTIgMGwtNyA0QTIgMiAwIDAgMCAzIDh2OGEyIDIgMCAwIDAgMSAxLjcyOWw3IDRhMiAyIDAgMCAwIDIgLjAwMWwxLjMyLS43NTMiLz48cGF0aCBkPSJNMy4yOSA3IDEyIDEybDguNzEtNSIvPjxwYXRoIGQ9Im03LjUgNC4yNyA4Ljk5NyA1LjE0OCIvPjwvZz48L3N2Zz4%3D&logoColor=white"></a>
-  <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=localdive-repo&utm_content=demo-badge-hi#demo-title"><img alt="Demo" src="https://img.shields.io/badge/Demo-176B58?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNSA1YTIgMiAwIDAgMSAzLjAwOC0xLjcyOGwxMS45OTcgNi45OThhMiAyIDAgMCAxIC4wMDMgMy40NThsLTEyIDdBMiAyIDAgMCAxIDUgMTl6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
+  <a href="https://localdive.info/?utm_source=github&utm_medium=readme&utm_campaign=localdive-repo&utm_content=demo-badge-hi#demo-title"><img alt="Demo" src="https://img.shields.io/badge/Demo-176B58?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNSA1YTIgMiAwIDAgMSAzLjAwOC0xLjcyOGwxMS45OTcgNi45OThhMiAyIDAgMCAxIC4wMDMgMy40NThsLTEyIDdBMiAyIDAgMCAxIDUgMTl6Ii8%2BPC9zdmc%2B&logoColor=white"></a>
   <a href="#documentation"><img alt="Docs" src="https://img.shields.io/badge/Docs-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNMTIgNXYxNm04LjAwMS0yQTIgMiAwIDAgMCAyMiAxN1Y1YTIgMiAwIDAgMC0xLjk5OS0yTDE2IDMuMDAyQTUgNSAwIDAgMCAxMiA1YTUgNSAwIDAgMC00LTJINGEyIDIgMCAwIDAtMiAydjEyYTIgMiAwIDAgMCAxLjk5OSAySDhhNSA1IDAgMCAxIDQgMmE1IDUgMCAwIDEgNC0yeiIvPjwvc3ZnPg%3D%3D&logoColor=white"></a>
-  <a href="https://localdive.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=localdive-repo&utm_content=website-badge-hi"><img alt="Website" src="https://img.shields.io/badge/Website-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik0xMiAyYTE0LjUgMTQuNSAwIDAgMCAwIDIwYTE0LjUgMTQuNSAwIDAgMCAwLTIwTTIgMTJoMjAiLz48L2c%2BPC9zdmc%2B&logoColor=white"></a>
+  <a href="https://localdive.info/?utm_source=github&utm_medium=readme&utm_campaign=localdive-repo&utm_content=website-badge-hi"><img alt="Website" src="https://img.shields.io/badge/Website-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIxMCIvPjxwYXRoIGQ9Ik0xMiAyYTE0LjUgMTQuNSAwIDAgMCAwIDIwYTE0LjUgMTQuNSAwIDAgMCAwLTIwTTIgMTJoMjAiLz48L2c%2BPC9zdmc%2B&logoColor=white"></a>
   <a href="https://www.npmjs.com/package/localdive"><img alt="npm" src="https://img.shields.io/badge/npm-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cGF0aCBkPSJNMTEgMjEuNzNhMiAyIDAgMCAwIDIgMGw3LTRBMiAyIDAgMCAwIDIxIDE2VjhhMiAyIDAgMCAwLTEtMS43M2wtNy00YTIgMiAwIDAgMC0yIDBsLTcgNEEyIDIgMCAwIDAgMyA4djhhMiAyIDAgMCAwIDEgMS43M3oiLz48cGF0aCBkPSJNMTIgMjJWMTIiLz48cG9seWxpbmUgcG9pbnRzPSIzLjI5IDcgMTIgMTIgMjAuNzEgNyIvPjxwYXRoIGQ9Im03LjUgNC4yNyA5IDUuMTUiLz48L2c%2BPC9zdmc%2B&logoColor=white"></a>
   <a href="https://registry.modelcontextprotocol.io/?q=io.github.EschatiaLabs/localdive"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-14231E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIj48cmVjdCB3aWR0aD0iMjAiIGhlaWdodD0iOCIgeD0iMiIgeT0iMiIgcng9IjIiIHJ5PSIyIi8%2BPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjgiIHg9IjIiIHk9IjE0IiByeD0iMiIgcnk9IjIiLz48cGF0aCBkPSJNNiA2aC4wMU02IDE4aC4wMSIvPjwvZz48L3N2Zz4%3D&logoColor=white"></a>
 </p>
@@ -36,7 +42,7 @@
 <a id="demo"></a>
 
 <p align="center">
-  <a href="https://localdive.mertkayacs.com/media/localdive-demo-v5-en.mp4">
+  <a href="https://localdive.info/media/localdive-demo-v5-en.mp4">
     <img src="https://raw.githubusercontent.com/EschatiaLabs/localdive/media/demo/v5/hi.webp" alt="localdive का असली इंटरफ़ेस: जवाब को बीच में रोकना, थीम बदलना, टाइप करके काम देना और म्यूट करना" width="1200">
   </a>
 </p>
@@ -54,7 +60,34 @@ https://github.com/user-attachments/assets/b92372a7-d7c9-4b97-8861-c4478f78353d
 इसे एक बार चालू करें और बोलें। यह बैकग्राउंड में तैयार रहता है, और सोचते, जवाब देते या काम करते हुए भी आपकी बात सुनता रहता है। Claude, Cursor, Codex, Hermes Agent या कोई दूसरा MCP क्लाइंट जोड़ें, तो उस एजेंट को आपके कंप्यूटर पर स्क्रीन, इनपुट और वॉइस के टूल मिल जाते हैं।
 
 <a id="contributors"></a>
-<p align="center"><a href="https://github.com/EschatiaLabs/localdive/graphs/contributors"><img src="https://contrib.rocks/image?repo=EschatiaLabs/localdive&columns=7" alt="localdive में योगदान देने वालों की तस्वीरें"></a></p>
+<p align="center">
+  <a href="https://github.com/mertkayacs"><img src="https://github.com/mertkayacs.png?size=64" width="48" height="48" alt="mertkayacs"></a>
+  <a href="https://github.com/Tretboot"><img src="https://github.com/Tretboot.png?size=64" width="48" height="48" alt="Tretboot"></a>
+  <a href="https://github.com/luckey8031"><img src="https://github.com/luckey8031.png?size=64" width="48" height="48" alt="luckey8031"></a>
+  <a href="https://github.com/suirindo"><img src="https://github.com/suirindo.png?size=64" width="48" height="48" alt="suirindo"></a>
+  <a href="https://github.com/kanalia7355"><img src="https://github.com/kanalia7355.png?size=64" width="48" height="48" alt="kanalia7355"></a>
+  <a href="https://github.com/inanitynoupcase"><img src="https://github.com/inanitynoupcase.png?size=64" width="48" height="48" alt="inanitynoupcase"></a>
+  <a href="https://github.com/Pybsama"><img src="https://github.com/Pybsama.png?size=64" width="48" height="48" alt="Pybsama"></a>
+  <a href="https://github.com/zt90nqm"><img src="https://github.com/zt90nqm.png?size=64" width="48" height="48" alt="zt90nqm"></a>
+  <a href="https://github.com/dyagdi"><img src="https://github.com/dyagdi.png?size=64" width="48" height="48" alt="dyagdi"></a>
+  <a href="https://github.com/loaff123"><img src="https://github.com/loaff123.png?size=64" width="48" height="48" alt="loaff123"></a>
+  <a href="https://github.com/A3GlS"><img src="https://github.com/A3GlS.png?size=64" width="48" height="48" alt="A3GlS"></a>
+  <a href="https://github.com/askadityapandey"><img src="https://github.com/askadityapandey.png?size=64" width="48" height="48" alt="askadityapandey"></a>
+  <a href="https://github.com/ap0calypse9"><img src="https://github.com/ap0calypse9.png?size=64" width="48" height="48" alt="ap0calypse9"></a>
+  <a href="https://github.com/RishiGoswami-code"><img src="https://github.com/RishiGoswami-code.png?size=64" width="48" height="48" alt="RishiGoswami-code"></a>
+  <a href="https://github.com/Song-d-s"><img src="https://github.com/Song-d-s.png?size=64" width="48" height="48" alt="Song-d-s"></a>
+  <a href="https://github.com/bferanmi806-sketch"><img src="https://github.com/bferanmi806-sketch.png?size=64" width="48" height="48" alt="bferanmi806-sketch"></a>
+  <a href="https://github.com/jay23606"><img src="https://github.com/jay23606.png?size=64" width="48" height="48" alt="jay23606"></a>
+  <a href="https://github.com/khushiYadav-01"><img src="https://github.com/khushiYadav-01.png?size=64" width="48" height="48" alt="khushiYadav-01"></a>
+  <a href="https://github.com/pranaykhodade1922-dot"><img src="https://github.com/pranaykhodade1922-dot.png?size=64" width="48" height="48" alt="pranaykhodade1922-dot"></a>
+  <a href="https://github.com/rajvveer"><img src="https://github.com/rajvveer.png?size=64" width="48" height="48" alt="rajvveer"></a>
+  <a href="https://github.com/tolgacodes-dev"><img src="https://github.com/tolgacodes-dev.png?size=64" width="48" height="48" alt="tolgacodes-dev"></a>
+  <a href="https://github.com/Erfouni"><img src="https://github.com/Erfouni.png?size=64" width="48" height="48" alt="Erfouni"></a>
+  <a href="https://github.com/varun29-git"><img src="https://github.com/varun29-git.png?size=64" width="48" height="48" alt="varun29-git"></a>
+  <a href="https://github.com/MikhailSagalaev"><img src="https://github.com/MikhailSagalaev.png?size=64" width="48" height="48" alt="MikhailSagalaev"></a>
+  <a href="https://github.com/princsh"><img src="https://github.com/princsh.png?size=64" width="48" height="48" alt="princsh"></a>
+  <a href="https://github.com/yyh9527J"><img src="https://github.com/yyh9527J.png?size=64" width="48" height="48" alt="yyh9527J"></a>
+</p>
 
 <p align="center"><sub>
 <a href="../../README.md">English</a>&nbsp;·&nbsp;<a href="README.tr.md">Türkçe</a>&nbsp;·&nbsp;<a href="README.de.md">Deutsch</a>&nbsp;·&nbsp;<a href="README.es.md">Español</a>&nbsp;·&nbsp;<a href="README.fr.md">Français</a>&nbsp;·&nbsp;<a href="README.pt-BR.md">Português (Brasil)</a>&nbsp;·&nbsp;<a href="README.ar.md">العربية</a>&nbsp;·&nbsp;<a href="README.sw.md">Kiswahili</a>&nbsp;·&nbsp;<a href="README.hi.md"><strong>हिन्दी</strong></a>&nbsp;·&nbsp;<a href="README.bn.md">বাংলা</a>&nbsp;·&nbsp;<a href="README.zh-CN.md">简体中文</a>&nbsp;·&nbsp;<a href="README.ja.md">日本語</a>&nbsp;·&nbsp;<a href="README.ko.md">한국어</a>&nbsp;·&nbsp;<a href="README.md"><strong>सभी भाषाएँ</strong></a>
@@ -274,7 +307,7 @@ localdive models list
 localdive models pull balanced
 ```
 
-8 GB, 16 GB और 24 GB वाली मशीनों पर चलने वाले और भी ओपन मॉडल [मॉडल गाइड](../models.md#recommended-models-by-ram) में दिए गए हैं, हर एक के pull tag, लाइसेंस और टेस्ट के नतीजे के साथ। 8 GB और 16 GB मशीनों के लिए मॉडलों की तुलना [मॉडल पेज](https://localdive.mertkayacs.com/models/) पर है।
+8 GB, 16 GB और 24 GB वाली मशीनों पर चलने वाले और भी ओपन मॉडल [मॉडल गाइड](../models.md#recommended-models-by-ram) में दिए गए हैं, हर एक के pull tag, लाइसेंस और टेस्ट के नतीजे के साथ। 8 GB और 16 GB मशीनों के लिए मॉडलों की तुलना [मॉडल पेज](https://localdive.info/models/) पर है।
 
 चाहें तो ब्रेन और विज़न मॉडल के लिए कोई भी OpenAI-compatible सर्वर लगा सकते हैं। अपना अलग डिसीज़न endpoint इस्तेमाल करें, तो उसे पहले token के logprobs लौटाने होंगे। endpoint, डिसीज़न मॉडल और एडेप्टर की सेटिंग के लिए [मॉडल](../models.md) और [कॉन्फ़िगरेशन](../configuration.md) देखें।
 

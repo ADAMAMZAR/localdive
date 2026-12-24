@@ -61,7 +61,16 @@ from localdive.agent.targets import (
     window_named,
 )
 from localdive.events import EventBus
-from localdive.interfaces import Actuator, Brain, Grounder, Overlay, Point, Screen, Shot
+from localdive.interfaces import (
+    Actuator,
+    Brain,
+    Grounder,
+    ModelError,
+    Overlay,
+    Point,
+    Screen,
+    Shot,
+)
 from localdive.perception.change import difference, wait_until_still
 from localdive.perception.screen import downscale
 from localdive.perception.windows import Window, WindowSource
@@ -325,7 +334,8 @@ class Executor:
             return None
         text = f'{question} Reply with JSON: {{"answer": "yes"}}, "no" or "unclear".'
         message = vision_message(text, picture, image_first=True)
-        reply = self.stop.during(lambda: brain.step([message], [], schema=_YES_NO, max_tokens=24))
+        # Reasoning models spend their budget thinking; 24 tokens leaves the JSON answer empty.
+        reply = self.stop.during(lambda: brain.step([message], [], schema=_YES_NO, max_tokens=512))
         with suppress(ValueError, AttributeError):
             return {"yes": True, "no": False}.get(json.loads(reply.content or "{}").get("answer"))
         return None
@@ -403,7 +413,9 @@ class Executor:
     ) -> StepResult:
         """Click a control once and say what came of it."""
         verb = "Double-click" if double else "Right-click" if button == "right" else "Click"
-        if button == "left":
+        if double and (spot.role in ENTRIES or _FILE.search(spot.name)):
+            self._permit("open", scene, f'Open "{spot.name}"', spot)
+        else:
             self._permit("press", scene, f'{verb} "{spot.name}" in {title(scene.window)}', spot)
         point = self._show(spot, verb)
         if self.policy.dry_run:
@@ -645,7 +657,15 @@ class Executor:
             self._hit(scene, spot)
         ready = _in_front(self.finder.now())
         after = self._write(ready, text)
-        if after is None or (spot is not None and not self._arrived(ready, after, spot, text)):
+        fallback = after is None
+        if fallback:
+            # Some windows (Spotify's search field) update without a picture change that the
+            # change detector sees, so look at what is actually on screen once more.
+            after = self.finder.now()
+        if after is None or (
+            spot is not None
+            and not self._arrived(ready, after, spot, text, fallback=fallback)
+        ):
             raise _unproven(
                 f"I typed into {where}, but the text did not arrive there.",
                 "The field may not take text right now, or it changes what is typed.",
@@ -654,11 +674,23 @@ class Executor:
             True, f"Typed {_quoted(text)} into {where}.", changed=True, how=how, point=point
         )
 
-    def _arrived(self, before: Scene, after: Scene, spot: Spot, text: str) -> bool:
+    def _arrived(
+        self, before: Scene, after: Scene, spot: Spot, text: str, *, fallback: bool = False
+    ) -> bool:
         """Whether a text is in its field now. It can also land in the field that had the caret."""
         value = self._value(spot, after)
+        if value is not None and _contains(value, text):
+            return True
+        if fallback and any(
+            element.role in _FIELDS
+            and element.focused
+            and element.value is not None
+            and _contains(element.value, text)
+            for element in after.elements
+        ):
+            return True
         if value is not None:
-            return _contains(value, text)
+            return False
         left, _, width, _ = after.box or desktop_box(after.shot)
         line = spot.box or (left, spot.place[1] - 14, width, 28)
         if difference(before.shot, after.shot, line):
@@ -899,20 +931,34 @@ class Executor:
     def _do_search(self, command: Command) -> StepResult:
         """Use the search field of the window. Without one, search the web."""
         scene, text = self._look(), command.text
+        browser = scene.window is not None and _is_browser(scene.window)
         fields = [
             e for e in scene.elements
             if e.role in _FIELDS and any(SAME.get(w) == SEARCH for w in normal(e.name).split())
         ]  # fmt: skip
-        browser = scene.window is not None and _is_browser(scene.window)
         spot = spot_of(fields[0]) if fields else None
-        if spot is None and scene.window is not None and (command.target or not browser):
-            spot = self.finder.seen("search field", scene)[0]
+        has_field = any(e.role in _FIELDS for e in scene.elements)
+        if spot is None and scene.window is not None and (
+            not browser or command.target or has_field
+        ):
+            try:
+                spot = self.finder.seen("search field", scene)[0]
+            except ModelError:
+                if not browser or command.target:
+                    raise
+                spot = None
         if spot is None and command.target:
             raise self.finder.missing("search field", scene)
         if self.policy.dry_run:
             return StepResult(True, f"Would search for {_quoted(text)}.")
         if spot is None:
             return self._go(scene, WEB_SEARCH.format(quote_plus(text)))
+        self._permit(
+            "type", scene, f"Search for {_quoted(text)} in {title(scene.window)}", spot, text=text
+        )
+        self._permit(
+            "keys", scene, f"Send the search in {title(scene.window)}", spot, keys=("enter",)
+        )
         point = self._show(spot, "Search here")
         self._hit(scene, spot)
         self._fill(spot, text)
@@ -1029,6 +1075,16 @@ def _unproven(error: str, reason: str = "", fix: str = "") -> CommandFailed:
 def _no_effect(verb: str, spot: Spot, scene: Scene) -> CommandFailed:
     by_eye = spot.how == "eyes"
     where = f" at {spot.place[0]},{spot.place[1]}" if by_eye else ""
+    if scene.window is not None and scene.window.elevated:
+        app = scene.window.app or title(scene.window)
+        return _unproven(
+            f"I {verb.lower()}ed {spot.name}{where} in {title(scene.window)}, "
+            "but nothing changed on the screen.",
+            f"{app} runs with administrator rights and localdive does not, "
+            "so Windows ignores the input localdive sends it.",
+            "Start localdive from a PowerShell window opened with Run as administrator, "
+            f"or run {app} without administrator rights.",
+        )
     return _unproven(
         f"I {verb.lower()}ed {spot.name}{where} in {title(scene.window)}, "
         "but nothing changed on the screen.",

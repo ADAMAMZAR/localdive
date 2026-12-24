@@ -14,8 +14,9 @@ pipx install "localdive[all] @ git+https://github.com/EschatiaLabs/localdive"
 
 | Runs from | Command | Args |
 |-----------|---------|------|
-| uvx | `uvx` | `--from`, `localdive @ git+https://github.com/EschatiaLabs/localdive`, `localdive`, `mcp` |
-| installed | `localdive` | `mcp` |
+| Source on `main` | `uvx` | `--from`, `localdive @ git+https://github.com/EschatiaLabs/localdive`, `localdive`, `mcp` |
+| Release pinned by the npm package | `npx` | `-y`, `localdive`, `mcp` |
+| Installed version on `PATH` | `localdive` | `mcp` |
 
 For OpenCode and Zed, which take one command array, the installed form is
 `["localdive", "mcp"]`. For Goose, `cmd: localdive` and `args: [mcp]`.
@@ -121,6 +122,6 @@ Docs: https://lmstudio.ai/docs/app/mcp
 ## Hermes Agent
 
 Merge the `mcp_servers` entry into `~/.hermes/config.yaml`. The same result is available from the
-CLI: `hermes mcp add localdive --command uvx --args localdive mcp`.
+CLI: `hermes mcp add localdive --command uvx --args --from "localdive @ git+https://github.com/EschatiaLabs/localdive" localdive mcp`.
 
 Docs: https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp

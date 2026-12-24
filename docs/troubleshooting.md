@@ -41,7 +41,7 @@ The last line sums it up. The exit code is `1` when there is something to fix.
 | `Decision model` | The model gave probabilities and chose the right one of two actions. |
 | `Vision model` | The model found a button in a test picture. A `FIX` here with a model of your own often means that `eyes.adapter` does not fit it. |
 | `Memory` | Ollama keeps all models loaded together. A `NOTE` explains why each step is slow on your computer. |
-| `Speech models`, `Microphone`, `Audio latency`, `Audio devices` | Only with `--voice`. |
+| `Speech models`, `Reply voice`, `Microphone`, `Audio latency`, `Audio devices` | Only with `--voice`. `Reply voice` names the language and TTS model used for spoken replies; a `NOTE` means a non-English language falls back to the English voice. |
 
 "Loaded in" is the time a model needs once, "answered in" the time of every answer after that.
 
@@ -88,7 +88,7 @@ Without the permission for screen recording, macOS still gives localdive a pictu
 
 ## Windows input fails for one app
 
-Check whether that app runs as administrator. A standard localdive process cannot control an elevated target. Use an elevated PowerShell window for localdive only when the target requires it.
+Check whether that app runs as administrator. A standard localdive process cannot control an elevated target. When a click in such an app changes nothing, localdive says that the app runs with administrator rights. Use an elevated PowerShell window for localdive only when the target requires it.
 
 ## Linux display problems
 

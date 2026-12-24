@@ -3,13 +3,15 @@ import json
 import threading
 from io import BytesIO
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from PIL import Image
 
+from fake_desktop import Clock, Desktop, Pane
 from localdive.agent.executor import StepResult
 from localdive.agent.loop import AgentLoop, parse_json_calls
+from localdive.agent.scope import ScopedWindows
 from localdive.agent.tools import tool_names, tool_schemas
 from localdive.events import EventBus
 from localdive.interfaces import BrainReply, Point, Shot
@@ -45,6 +47,9 @@ class FakeScreen:
     def __init__(self) -> None:
         self.captures = 0
 
+    def monitor_at(self, place: tuple[int, int]) -> int:
+        return 1
+
     def capture(self, monitor: int | None = None) -> Shot:
         self.captures += 1
         return Shot(Image.new("RGB", (100, 100), "white"), 1, (0, 0), 1.0)
@@ -67,6 +72,25 @@ class FakeGrounder:
 class FakeWindows:
     def target(self) -> Window | None:
         return Window(7, title="Editor", app="TestApp", box=(0, 0, 400, 300))
+
+
+class MonitorScreen(FakeScreen):
+    def __init__(self) -> None:
+        super().__init__()
+        self.requested: list[int | None] = []
+
+    def monitor_at(self, place: tuple[int, int]) -> int:
+        return 2
+
+    def capture(self, monitor: int | None = None) -> Shot:
+        self.captures += 1
+        self.requested.append(monitor)
+        return Shot(Image.new("RGB", (100, 100), "white"), monitor or 1, (0, 0), 1.0)
+
+
+class MonitorWindows(FakeWindows):
+    def target(self) -> Window | None:
+        return Window(7, title="Editor", app="TestApp", box=(2000, 100, 400, 300))
 
 
 class RecordingActuator:
@@ -132,9 +156,11 @@ def make_loop(
     stop: KillSwitch | None = None,
     log_path: Path | None = None,
     max_side: int = 1280,
+    screen: FakeScreen | None = None,
+    windows: Any = None,
 ) -> tuple[AgentLoop, RecordingActuator, FakeScreen]:
     actuator = RecordingActuator()
-    screen = FakeScreen()
+    screen = screen or FakeScreen()
     loop = AgentLoop(
         brain,
         screen,
@@ -145,7 +171,7 @@ def make_loop(
         bus=bus,
         stop=stop,
         sleep=lambda seconds: None,
-        windows=FakeWindows(),
+        windows=cast(Any, windows or FakeWindows()),
         log_path=log_path,
         max_side=max_side,
     )
@@ -173,6 +199,17 @@ def test_three_step_task_uses_one_capture_per_step(tmp_path: Path) -> None:
     logged = log_path.read_text()
     assert "hello" not in logged
     assert "[text omitted]" in logged
+
+
+def test_loop_captures_the_monitor_of_the_active_window() -> None:
+    brain = FakeBrain([native("done", {"summary": "Done"})])
+    screen = MonitorScreen()
+    loop, _, _ = make_loop(brain, screen=screen, windows=MonitorWindows())
+
+    result = loop.run("Check the screen")
+
+    assert result.ok
+    assert screen.requested == [2]
 
 
 def test_vision_brain_receives_downscaled_screenshot_on_every_step() -> None:
@@ -525,3 +562,102 @@ def test_actions_without_typing_still_run_in_one_batch() -> None:
     assert result.ok
     assert actuator.events == [("click", 10, 20, "left", False), ("keys", ["home"])]
     assert screen.captures == 1
+
+
+def test_agent_loop_forbids_system_dialog_even_when_confirm_approves() -> None:
+    class SystemWindows:
+        def target(self) -> Window:
+            return Window(7, "", app="SecurityAgent")
+
+    asked: list[str] = []
+    brain = FakeBrain([native("click", {"target": "Allow"}), native("done", {"summary": "Done"})])
+    loop, actuator, _ = make_loop(brain)
+    loop.windows = SystemWindows()  # type: ignore[assignment]
+    loop.confirm = lambda prompt: asked.append(prompt) or True
+
+    result = loop.run("Approve the prompt")
+
+    assert (result.ok, result.code) == (False, "needs_user")
+    assert asked == []
+    assert actuator.events == []
+
+
+def test_agent_loop_confirms_type_text_with_enter_in_messenger() -> None:
+    class SlackWindows:
+        def target(self) -> Window:
+            return Window(7, "General", app="Slack")
+
+    brain = FakeBrain(
+        [
+            native("type_text", {"text": "Confirmed", "enter": True}),
+            native("done", {"summary": "Sent"}),
+        ]
+    )
+    overlay = FakeOverlay([False])
+    loop, actuator, _ = make_loop(brain, overlay=overlay)
+    loop.windows = SlackWindows()  # type: ignore[assignment]
+
+    result = loop.run("Reply in Slack")
+
+    assert (result.ok, result.code) == (False, "declined")
+    assert actuator.events == []
+    assert overlay.prompts and "Allow type_text?" in overlay.prompts[0]
+
+
+
+def scoped_agent(app: str, brain: FakeBrain) -> tuple[AgentLoop, Desktop]:
+    desktop = Desktop(Pane(1, "Start Page", app="Browser"), Pane(2, "Shopping list", app="Notes"))
+    loop = AgentLoop(
+        brain,
+        FakeScreen(),
+        FakeGrounder(),
+        RecordingActuator(),
+        sleep=lambda seconds: None,
+        windows=ScopedWindows(desktop, app),
+    )
+    return loop, desktop
+
+
+def test_a_scoped_llm_step_names_the_app_window_and_brings_it_forward() -> None:
+    brain = FakeBrain([native("done", {"summary": "Saved"})])
+    loop, desktop = scoped_agent("Notes", brain)
+
+    result = loop.run("save the list")
+
+    assert result.ok
+    prompt = brain.calls[0][0][1]["content"][0]["text"]
+    assert "Active window: Notes Shopping list" in prompt
+    assert ("activate", "Shopping list") in desktop.events
+
+
+def test_a_scoped_llm_task_without_a_window_of_the_app_never_asks_the_model() -> None:
+    brain = FakeBrain([])
+    loop, desktop = scoped_agent("Calculator", brain)
+
+    result = loop.run("add 2 and 2")
+
+    assert (result.ok, result.steps, result.code) == (False, 0, "not_found")
+    assert "Calculator" in result.summary
+    assert brain.calls == []
+    assert desktop.events == []
+
+
+def test_time_budget_stops_the_language_model_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    clock = Clock(monkeypatch)
+
+    class SlowBrain(FakeBrain):
+        def step(self, messages: list[dict], tools: list[dict]) -> BrainReply:
+            clock.sleep(4)
+            return super().step(messages, tools)
+
+    brain = SlowBrain([native("click", {"target": name}) for name in "ABCDEF"])
+    loop, actuator, _ = make_loop(brain)
+
+    result = loop.run("Click every button", max_seconds=10)
+
+    # Steps start at 0, 4 and 8 seconds. The fourth would start at 12.
+    assert len(brain.calls) == 3
+    assert [event[0] for event in actuator.events].count("click") == 3
+    assert (result.ok, result.code, result.steps) == (False, "limit", 3)
+    assert result.summary == "Reached the 10-second limit"
+    assert "max_seconds" in result.fix
